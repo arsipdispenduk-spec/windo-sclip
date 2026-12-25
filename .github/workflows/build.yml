@@ -5,9 +5,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
       - run: Expand-Archive ClipMorphAI-Windows.zip -DestinationPath . -Force
-        with: {python-version: "3.12"}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python -c "from faster_whisper import download_model; download_model('small', output_dir='models/small')"
       - run: choco install ffmpeg innosetup -y
@@ -17,4 +18,6 @@ jobs:
           pyinstaller --noconfirm --windowed --add-data "models;models" --name ClipMorphAI --collect-all faster_whisper --collect-all ctranslate2 --add-binary "$bin\ffmpeg.exe;." --add-binary "$bin\ffprobe.exe;." app.py
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
       - uses: actions/upload-artifact@v4
-        with: {name: ClipMorphAI-Setup, path: output/ClipMorphAI-Setup.exe}
+        with:
+          name: ClipMorphAI-Setup
+          path: output/ClipMorphAI-Setup.exe
